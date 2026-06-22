@@ -23,6 +23,7 @@ const SOURCE_LABEL = {
     quote: "Заказать проект",
     hero: "Hero CTA",
     services: "Услуги",
+    leadmagnet: "Лид-магнит",
 };
 
 export default function AdminDashboard() {
