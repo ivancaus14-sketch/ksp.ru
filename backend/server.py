@@ -1,17 +1,26 @@
 from fastapi import FastAPI, APIRouter, HTTPException, Header, Depends
+from fastapi.responses import FileResponse
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
 import logging
 from pathlib import Path
-from pydantic import BaseModel, Field, ConfigDict
+from pydantic import BaseModel, EmailStr, Field, ConfigDict
 from typing import List, Optional, Dict, Any
 import uuid
 from datetime import datetime, timezone
 
+from leadmagnet_pdf import build_pdf, PDF_PATH
+
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
+
+# Ensure lead-magnet PDF exists
+try:
+    build_pdf(force=False)
+except Exception as _e:  # noqa: BLE001
+    logging.getLogger(__name__).warning(f"Lead magnet PDF generation skipped: {_e}")
 
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
@@ -53,6 +62,13 @@ class AdminLogin(BaseModel):
 
 class LeadStatusUpdate(BaseModel):
     status: str
+
+
+class LeadMagnetSubscribe(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    name: str
+    email: EmailStr
+    phone: Optional[str] = None
 
 
 # ---------------------- Auth dependency ----------------------
@@ -119,6 +135,33 @@ async def admin_login(payload: AdminLogin):
     if payload.password != ADMIN_PASSWORD:
         raise HTTPException(status_code=401, detail="Неверный пароль")
     return {"token": ADMIN_PASSWORD, "ok": True}
+
+
+@api_router.post("/leadmagnet/subscribe")
+async def leadmagnet_subscribe(payload: LeadMagnetSubscribe):
+    """Save email as a lead and return the PDF download URL."""
+    lead = Lead(
+        name=payload.name,
+        phone=payload.phone or "—",
+        email=str(payload.email),
+        source="leadmagnet",
+        message="Скачал чек-лист «10 ошибок при заказе металлоконструкций»",
+    )
+    doc = lead.model_dump()
+    doc['created_at'] = doc['created_at'].isoformat()
+    await db.leads.insert_one(doc)
+    return {"ok": True, "download_url": "/api/leadmagnet/download"}
+
+
+@api_router.get("/leadmagnet/download")
+async def leadmagnet_download():
+    if not PDF_PATH.exists():
+        build_pdf(force=True)
+    return FileResponse(
+        path=str(PDF_PATH),
+        media_type="application/pdf",
+        filename="krasnodarstal-10-oshibok.pdf",
+    )
 
 
 app.include_router(api_router)

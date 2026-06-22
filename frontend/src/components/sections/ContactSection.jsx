@@ -89,8 +89,15 @@ export default function ContactSection() {
                                         <MapPin size={18} />
                                     </div>
                                     <div>
-                                        <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-silver mb-1">Адрес</div>
-                                        <div className="font-heading font-bold text-lg">{COMPANY.address}</div>
+                                        <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-silver mb-1">Офисы</div>
+                                        <div className="space-y-2">
+                                            {COMPANY.addresses.map((a) => (
+                                                <div key={a.city}>
+                                                    <div className="font-heading font-bold text-base">{a.city}</div>
+                                                    <div className="text-slate-300 text-sm">{a.line}</div>
+                                                </div>
+                                            ))}
+                                        </div>
                                     </div>
                                 </div>
                                 <div className="flex items-start gap-4">

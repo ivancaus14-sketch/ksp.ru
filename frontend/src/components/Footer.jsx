@@ -71,7 +71,14 @@ export default function Footer() {
                             </li>
                             <li className="flex items-start gap-3">
                                 <MapPin size={16} className="text-brand-silver mt-1 shrink-0" />
-                                <span>{COMPANY.address}</span>
+                                <div className="space-y-1">
+                                    {COMPANY.addresses.map((a) => (
+                                        <div key={a.city}>
+                                            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-silver">{a.city}</span>
+                                            <div>{a.line}</div>
+                                        </div>
+                                    ))}
+                                </div>
                             </li>
                             <li className="flex items-start gap-3">
                                 <Clock size={16} className="text-brand-silver mt-1 shrink-0" />

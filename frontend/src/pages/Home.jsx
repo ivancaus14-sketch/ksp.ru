@@ -5,6 +5,7 @@ import Advantages from "../components/sections/Advantages";
 import Portfolio from "../components/sections/Portfolio";
 import Calculator from "../components/sections/Calculator";
 import Testimonials from "../components/sections/Testimonials";
+import LeadMagnet from "../components/sections/LeadMagnet";
 import ContactSection from "../components/sections/ContactSection";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
             <Portfolio limit={6} />
             <Calculator />
             <Testimonials />
+            <LeadMagnet />
             <ContactSection />
         </main>
     );
