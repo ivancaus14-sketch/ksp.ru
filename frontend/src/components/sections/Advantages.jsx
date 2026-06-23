@@ -20,7 +20,7 @@ export default function Advantages() {
                     </div>
                     <div className="md:col-span-6 md:col-start-7 flex md:items-end">
                         <p className="text-slate-400 text-lg leading-relaxed">
-                            15 лет в металле учат нас одному правилу: качество строится на дисциплине производства и честных сроках.
+                            30 лет в металле учат нас одному правилу: качество строится на дисциплине производства и честных сроках.
                         </p>
                     </div>
                 </div>

@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { ArrowRight, Calculator, Phone } from "lucide-react";
 import { COMPANY } from "../../data/site";
 import QuoteDialog from "../QuoteDialog";
-import { Link } from "react-router-dom";
 
 export default function Hero() {
     const [quoteOpen, setQuoteOpen] = useState(false);
@@ -29,7 +28,7 @@ export default function Hero() {
                     <div className="flex items-center gap-3 mb-8" data-testid="hero-tagline">
                         <div className="h-px w-12 bg-brand-silver" />
                         <span className="font-mono text-[11px] uppercase tracking-[0.3em] text-brand-silver">
-                            Краснодар · с 2010 года
+                            Краснодарский край · Крым · с {COMPANY.since} года
                         </span>
                     </div>
 
@@ -39,12 +38,13 @@ export default function Hero() {
                     >
                         Металлоконструкции <br />
                         <span className="text-brand-silver">полного цикла</span> <br />
-                        в Краснодаре
+                        в Краснодарском крае и Крыму
                     </h1>
 
                     <p className="mt-8 text-lg text-slate-200 max-w-2xl leading-relaxed">
-                        Производство, проектирование и монтаж металлоконструкций любой сложности.
-                        Собственный цех, аттестованные сварщики, сдача объектов в срок по договору.
+                        Производство, проектирование и монтаж металлоконструкций любой сложности
+                        с 1997 года. Цех в Анапе, завод в Краснодаре. Аттестованные сварщики,
+                        сдача объектов в срок по договору.
                     </p>
 
                     <div className="mt-12 flex flex-col sm:flex-row gap-4">
@@ -64,20 +64,6 @@ export default function Hero() {
                             <Calculator size={18} />
                             Рассчитать стоимость
                         </button>
-                    </div>
-
-                    <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/10 max-w-4xl">
-                        {[
-                            { num: COMPANY.years + "+", label: "лет на рынке" },
-                            { num: COMPANY.projects + "+", label: "проектов" },
-                            { num: COMPANY.clients + "+", label: "клиентов" },
-                            { num: (COMPANY.sqm / 1000).toFixed(0) + "к м²", label: "построено" },
-                        ].map((s, i) => (
-                            <div key={i} className="bg-brand-dark/80 backdrop-blur-sm p-5">
-                                <div className="font-heading font-extrabold text-2xl sm:text-3xl text-white">{s.num}</div>
-                                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-silver mt-1">{s.label}</div>
-                            </div>
-                        ))}
                     </div>
                 </div>
             </div>

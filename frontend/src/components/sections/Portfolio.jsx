@@ -29,7 +29,7 @@ export default function Portfolio({ limit, showHeader = true, showCategories = t
                         </div>
                         <div className="md:col-span-5 md:col-start-8 flex md:items-end">
                             <p className="text-slate-600 text-lg leading-relaxed">
-                                540+ объектов от агрокомплексов до промышленных производств. Здесь — лучшие из них.
+                                Объекты от агрокомплексов до промышленных производств в Краснодарском крае, Крыму и по России. Здесь — избранные из них.
                             </p>
                         </div>
                     </div>

@@ -60,14 +60,23 @@ export default function Header() {
 
                     {/* Right side */}
                     <div className="flex items-center gap-3">
-                        <a
-                            href={`tel:${COMPANY.phoneRaw}`}
-                            data-testid="header-phone"
-                            className="hidden md:flex items-center gap-2 text-sm font-semibold text-brand-deep hover:text-brand-hover transition"
-                        >
-                            <Phone size={16} className="text-brand-silver" />
-                            <span>{COMPANY.phone}</span>
-                        </a>
+                        <div className="hidden md:flex flex-col items-end leading-tight">
+                            <a
+                                href={`tel:${COMPANY.phoneRaw}`}
+                                data-testid="header-phone"
+                                className="flex items-center gap-2 text-sm font-semibold text-brand-deep hover:text-brand-hover transition"
+                            >
+                                <Phone size={14} className="text-brand-silver" />
+                                <span>{COMPANY.phone}</span>
+                            </a>
+                            <a
+                                href={`tel:${COMPANY.phone2Raw}`}
+                                data-testid="header-phone-2"
+                                className="text-[11px] font-mono text-slate-500 hover:text-brand-deep transition mt-0.5"
+                            >
+                                {COMPANY.phone2} <span className="text-slate-400">(резерв)</span>
+                            </a>
+                        </div>
                         <button
                             onClick={() => setQuoteOpen(true)}
                             data-testid="header-quote-button"
@@ -112,6 +121,12 @@ export default function Header() {
                             className="block px-4 py-3 text-sm font-semibold text-brand-deep border-t border-slate-200 mt-3 pt-4"
                         >
                             {COMPANY.phone}
+                        </a>
+                        <a
+                            href={`tel:${COMPANY.phone2Raw}`}
+                            className="block px-4 py-2 text-xs font-mono text-slate-500"
+                        >
+                            {COMPANY.phone2} (резервный)
                         </a>
                         <button
                             onClick={() => { setOpen(false); setQuoteOpen(true); }}

@@ -6,17 +6,17 @@ import { Award, Factory, Users, Map } from "lucide-react";
 
 export default function AboutPage() {
     const stats = [
-        { icon: Award, num: `${COMPANY.years}+`, label: "лет опыта" },
-        { icon: Factory, num: "4 800 м²", label: "собственный цех" },
+        { icon: Award, num: `${COMPANY.years}+`, label: "лет на рынке" },
+        { icon: Factory, num: "2", label: "производственные площадки" },
         { icon: Users, num: `${COMPANY.clients}+`, label: "довольных клиентов" },
-        { icon: Map, num: `${COMPANY.projects}+`, label: "реализованных объектов" },
+        { icon: Map, num: `${COMPANY.since}`, label: "год основания" },
     ];
 
     return (
         <main data-testid="about-page">
             <SEO
                 title="О компании"
-                description="КраснодарСталь Проект — производственная компания полного цикла, основанная в 2010 году. Собственный цех 4 800 м², 540+ объектов, 280+ клиентов."
+                description="КраснодарСталь Проект — производственная компания полного цикла. С 1997 года. Цех в Анапе и завод в Краснодаре. 30+ лет опыта, 280+ клиентов."
                 path="/about"
                 jsonLd={buildBreadcrumbLd([
                     { name: "Главная", path: "/" },
@@ -26,7 +26,7 @@ export default function AboutPage() {
             <PageHeader
                 overline="О компании"
                 title="Сталь, которой доверяют"
-                subtitle="КраснодарСталь Проект — производственная компания полного цикла, основанная в 2010 году. Мы превращаем металл в надёжные объекты для бизнеса."
+                subtitle="КраснодарСталь Проект — производственная компания полного цикла. С 1997 года превращаем металл в надёжные объекты для бизнеса в Краснодарском крае и Крыму."
                 image="https://images.unsplash.com/photo-1455165814004-1126a7199f9b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwyfHxzdGVlbCUyMG1hbnVmYWN0dXJpbmclMjB3ZWxkaW5nfGVufDB8fHx8MTc4MjEzNDI3NHww&ixlib=rb-4.1.0&q=85"
             />
 
@@ -42,13 +42,14 @@ export default function AboutPage() {
                                 </span>
                             </div>
                             <h2 className="font-heading font-extrabold uppercase tracking-tighter text-brand-deep text-3xl md:text-4xl leading-[0.95]">
-                                15 лет в металле. <br />Один стандарт качества.
+                                30 лет в металле. <br />Один стандарт качества.
                             </h2>
                         </div>
                         <div className="lg:col-span-7 space-y-5 text-slate-700 leading-relaxed text-lg">
                             <p>
-                                Мы начинали с небольшой мастерской на окраине Краснодара. Сегодня — это завод площадью 4 800 м²,
-                                штат из 120 специалистов и более полумиллиона метров стали, превращённых в надёжные здания.
+                                История компании началась в 1997 году. Сегодня — это две производственные
+                                площадки (цех в Анапе и завод в Краснодаре), штат квалифицированных
+                                инженеров и сварщиков, выполняющих заказы любой сложности.
                             </p>
                             <p>
                                 Принцип «полного цикла» — наше главное преимущество. Один договор закрывает проектирование,
@@ -56,7 +57,7 @@ export default function AboutPage() {
                             </p>
                             <p>
                                 Мы работаем с агрохолдингами, промышленными группами, девелоперами и частными заказчиками
-                                по югу России и за её пределами.
+                                по Краснодарскому краю, Крыму и за их пределами.
                             </p>
                         </div>
                     </div>

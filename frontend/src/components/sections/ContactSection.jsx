@@ -7,6 +7,14 @@ import { api } from "../../lib/api";
 import { Phone, Mail, MapPin, Clock, ShieldCheck, MessageCircle } from "lucide-react";
 import { COMPANY } from "../../data/site";
 
+// Map widget with two pins (Krasnodar + Anapa)
+const MAP_URL = (() => {
+    const pts = COMPANY.addresses.map((a) => `${a.lon},${a.lat},pm2blm`).join("~");
+    const centerLon = (COMPANY.addresses.reduce((s, a) => s + a.lon, 0) / COMPANY.addresses.length).toFixed(3);
+    const centerLat = (COMPANY.addresses.reduce((s, a) => s + a.lat, 0) / COMPANY.addresses.length).toFixed(3);
+    return `https://yandex.ru/map-widget/v1/?ll=${centerLon},${centerLat}&z=8&l=map&pt=${pts}`;
+})();
+
 export default function ContactSection() {
     const [form, setForm] = useState({ name: "", phone: "", email: "", message: "" });
     const [loading, setLoading] = useState(false);
@@ -51,13 +59,22 @@ export default function ContactSection() {
                             </p>
 
                             <div className="mt-10 space-y-6">
-                                <a href={`tel:${COMPANY.phoneRaw}`} className="flex items-start gap-4 group">
+                                <a href={`tel:${COMPANY.phoneRaw}`} className="flex items-start gap-4 group" data-testid="contacts-phone-primary">
                                     <div className="w-11 h-11 border border-white/30 flex items-center justify-center shrink-0 group-hover:bg-brand-silver group-hover:border-brand-silver transition">
                                         <Phone size={18} />
                                     </div>
                                     <div>
-                                        <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-silver mb-1">Телефон</div>
+                                        <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-silver mb-1">Основной телефон</div>
                                         <div className="font-heading font-bold text-lg">{COMPANY.phone}</div>
+                                    </div>
+                                </a>
+                                <a href={`tel:${COMPANY.phone2Raw}`} className="flex items-start gap-4 group" data-testid="contacts-phone-secondary">
+                                    <div className="w-11 h-11 border border-white/30 flex items-center justify-center shrink-0 group-hover:bg-brand-silver group-hover:border-brand-silver transition">
+                                        <Phone size={18} />
+                                    </div>
+                                    <div>
+                                        <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-silver mb-1">Резервный телефон</div>
+                                        <div className="font-heading font-bold text-lg">{COMPANY.phone2}</div>
                                     </div>
                                 </a>
                                 <a
@@ -89,7 +106,7 @@ export default function ContactSection() {
                                         <MapPin size={18} />
                                     </div>
                                     <div>
-                                        <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-silver mb-1">Офисы</div>
+                                        <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-silver mb-1">Производственные базы</div>
                                         <div className="space-y-2">
                                             {COMPANY.addresses.map((a) => (
                                                 <div key={a.city}>
@@ -176,17 +193,28 @@ export default function ContactSection() {
                     </div>
                 </div>
 
-                {/* Map */}
+                {/* Map with both pins */}
                 <div className="mt-0 border-t-0">
                     <iframe
-                        title="Карта Краснодар"
-                        src="https://yandex.ru/map-widget/v1/?ll=39.030647%2C45.040216&z=12&l=map&pt=39.030647,45.040216,pm2blm"
+                        title="Карта производственных баз КраснодарСталь Проект"
+                        src={MAP_URL}
                         width="100%"
-                        height="400"
+                        height="500"
                         frameBorder="0"
                         className="block grayscale contrast-110"
                         data-testid="contact-map"
                     />
+                    <div className="mt-4 flex flex-wrap items-center gap-6 text-xs font-mono uppercase tracking-[0.2em] text-brand-steel">
+                        {COMPANY.addresses.map((a) => (
+                            <div key={a.city} className="flex items-center gap-2">
+                                <MapPin size={14} className="text-brand-deep" />
+                                <span>
+                                    <b className="text-brand-deep">{a.city}:</b>{" "}
+                                    <span className="text-slate-600 normal-case tracking-normal">{a.line}</span>
+                                </span>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
         </section>
