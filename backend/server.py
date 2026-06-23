@@ -127,11 +127,27 @@ async def delete_lead(lead_id: str, _: bool = Depends(require_admin)):
 
 @api_router.get("/leads/stats")
 async def lead_stats(_: bool = Depends(require_admin)):
-    total = await db.leads.count_documents({})
-    new = await db.leads.count_documents({"status": "new"})
-    in_progress = await db.leads.count_documents({"status": "in_progress"})
-    done = await db.leads.count_documents({"status": "done"})
-    return {"total": total, "new": new, "in_progress": in_progress, "done": done}
+    pipeline = [
+        {"$facet": {
+            "total": [{"$count": "n"}],
+            "new": [{"$match": {"status": "new"}}, {"$count": "n"}],
+            "in_progress": [{"$match": {"status": "in_progress"}}, {"$count": "n"}],
+            "done": [{"$match": {"status": "done"}}, {"$count": "n"}],
+        }}
+    ]
+    result = await db.leads.aggregate(pipeline).to_list(1)
+    facet = result[0] if result else {}
+
+    def _count(key: str) -> int:
+        bucket = facet.get(key) or []
+        return bucket[0].get("n", 0) if bucket else 0
+
+    return {
+        "total": _count("total"),
+        "new": _count("new"),
+        "in_progress": _count("in_progress"),
+        "done": _count("done"),
+    }
 
 
 @api_router.post("/admin/login")
