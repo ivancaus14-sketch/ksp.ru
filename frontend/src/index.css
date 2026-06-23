@@ -36,6 +36,7 @@ body {
 .font-heading {
     font-family: 'Manrope', sans-serif;
     letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
 }
 
 .font-mono-accent {

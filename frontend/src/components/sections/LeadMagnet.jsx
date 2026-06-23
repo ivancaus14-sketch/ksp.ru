@@ -66,7 +66,7 @@ export default function LeadMagnet() {
                                     Бесплатно · PDF
                                 </span>
                             </div>
-                            <h2 className="font-heading font-extrabold uppercase tracking-tighter text-white text-3xl md:text-4xl leading-[0.95]">
+                            <h2 className="font-heading font-extrabold uppercase tracking-tight text-white text-2xl md:text-4xl leading-[1.05] [overflow-wrap:anywhere]">
                                 10 ошибок при заказе металлоконструкций
                             </h2>
                             <p className="mt-5 text-slate-300 leading-relaxed">
@@ -80,7 +80,7 @@ export default function LeadMagnet() {
                                 <div className="font-mono text-[9px] uppercase tracking-[0.25em] text-slate-500 mb-2">
                                     Чек-лист · 10 стр.
                                 </div>
-                                <div className="font-heading font-extrabold uppercase tracking-tight text-base leading-tight">
+                                <div className="font-heading font-extrabold uppercase tracking-tight text-base leading-tight [overflow-wrap:anywhere]">
                                     10 ошибок при заказе металлоконструкций
                                 </div>
                                 <div className="mt-6 pt-4 border-t border-slate-200 font-mono text-[9px] uppercase tracking-[0.2em] text-slate-400">

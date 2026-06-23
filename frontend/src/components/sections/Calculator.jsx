@@ -71,7 +71,7 @@ export default function Calculator() {
                                 04 — Калькулятор
                             </span>
                         </div>
-                        <h2 className="font-heading font-extrabold uppercase tracking-tighter text-white text-3xl sm:text-4xl lg:text-5xl leading-[0.95]">
+                        <h2 className="font-heading font-extrabold uppercase tracking-tight text-white text-2xl sm:text-4xl lg:text-5xl leading-[1] [overflow-wrap:anywhere]">
                             Рассчитайте стоимость металлоконструкций
                         </h2>
                         <p className="mt-6 text-slate-300 leading-relaxed">

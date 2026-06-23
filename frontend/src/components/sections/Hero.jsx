@@ -34,7 +34,7 @@ export default function Hero() {
 
                     <h1
                         data-testid="hero-title"
-                        className="font-heading font-extrabold uppercase tracking-tighter text-white text-4xl sm:text-5xl lg:text-7xl leading-[0.95]"
+                        className="font-heading font-extrabold uppercase tracking-tight text-white text-[2rem] sm:text-5xl lg:text-7xl leading-[1] [overflow-wrap:anywhere]"
                     >
                         Металлоконструкции <br />
                         <span className="text-brand-silver">полного цикла</span> <br />
