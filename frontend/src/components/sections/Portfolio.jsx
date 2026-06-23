@@ -55,61 +55,86 @@ export default function Portfolio({ limit, showHeader = true, showCategories = t
                 )}
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {items.map((p, i) => (
-                        <button
-                            key={p.id}
-                            onClick={() => setLightboxIdx(i)}
-                            data-testid={`portfolio-item-${p.id}`}
-                            className="group relative overflow-hidden bg-white text-left"
-                        >
-                            <div className="aspect-[4/3] overflow-hidden bg-slate-200">
-                                <img
-                                    src={p.image}
-                                    alt={p.title}
-                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                />
-                            </div>
-                            <div className="absolute top-4 left-4 bg-white px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-deep">
-                                {p.categoryLabel}
-                            </div>
-                            <div className="p-6 bg-white">
-                                <div className="flex items-center justify-between gap-4">
-                                    <h3 className="font-heading font-bold text-brand-deep text-lg leading-tight group-hover:text-brand-hover transition-colors">
-                                        {p.title}
-                                    </h3>
-                                    <ArrowRight size={18} className="text-brand-steel group-hover:translate-x-1 transition-transform shrink-0" />
+                    {items.map((p, i) => {
+                        const inner = (
+                            <>
+                                <div className="aspect-[4/3] overflow-hidden bg-slate-200">
+                                    <img
+                                        src={p.image}
+                                        alt={p.title}
+                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    />
                                 </div>
-                                <div className="mt-3 flex items-center gap-3 text-xs font-mono uppercase tracking-wider text-slate-500">
-                                    <span>{p.year}</span>
-                                    {p.area && (
-                                        <>
-                                            <span className="w-1 h-1 bg-slate-300" />
-                                            <span>{p.area}</span>
-                                        </>
-                                    )}
-                                    <span className="w-1 h-1 bg-slate-300" />
-                                    <span className="truncate">{p.location}</span>
+                                <div className="absolute top-4 left-4 bg-white px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-deep">
+                                    {p.categoryLabel}
                                 </div>
-                                {p.involvement && p.involvement.length > 0 && (
-                                    <div className="mt-4 pt-4 border-t border-slate-100">
-                                        <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-steel mb-2">
-                                            Наше участие
-                                        </div>
-                                        <div className="flex flex-wrap gap-1.5">
-                                            {p.involvement.map((it) => (
-                                                <span
-                                                    key={it}
-                                                    className="text-[11px] font-medium px-2.5 py-1 bg-slate-100 text-brand-deep"
-                                                >
-                                                    {it}
-                                                </span>
-                                            ))}
-                                        </div>
+                                {p.slug && (
+                                    <div className="absolute top-4 right-4 bg-brand-deep text-white px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em]">
+                                        Кейс
                                     </div>
                                 )}
-                            </div>
-                        </button>
-                    ))}
+                                <div className="p-6 bg-white">
+                                    <div className="flex items-center justify-between gap-4">
+                                        <h3 className="font-heading font-bold text-brand-deep text-lg leading-tight group-hover:text-brand-hover transition-colors">
+                                            {p.title}
+                                        </h3>
+                                        <ArrowRight size={18} className="text-brand-steel group-hover:translate-x-1 transition-transform shrink-0" />
+                                    </div>
+                                    <div className="mt-3 flex items-center gap-3 text-xs font-mono uppercase tracking-wider text-slate-500">
+                                        <span>{p.year}</span>
+                                        {p.area && (
+                                            <>
+                                                <span className="w-1 h-1 bg-slate-300" />
+                                                <span>{p.area}</span>
+                                            </>
+                                        )}
+                                        <span className="w-1 h-1 bg-slate-300" />
+                                        <span className="truncate">{p.location}</span>
+                                    </div>
+                                    {p.involvement && p.involvement.length > 0 && (
+                                        <div className="mt-4 pt-4 border-t border-slate-100">
+                                            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-steel mb-2">
+                                                Наше участие
+                                            </div>
+                                            <div className="flex flex-wrap gap-1.5">
+                                                {p.involvement.map((it) => (
+                                                    <span
+                                                        key={it}
+                                                        className="text-[11px] font-medium px-2.5 py-1 bg-slate-100 text-brand-deep"
+                                                    >
+                                                        {it}
+                                                    </span>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    )}
+                                </div>
+                            </>
+                        );
+                        const sharedClass = "group relative overflow-hidden bg-white text-left block";
+                        if (p.slug) {
+                            return (
+                                <Link
+                                    key={p.id}
+                                    to={`/projects/${p.slug}`}
+                                    data-testid={`portfolio-item-${p.id}`}
+                                    className={sharedClass}
+                                >
+                                    {inner}
+                                </Link>
+                            );
+                        }
+                        return (
+                            <button
+                                key={p.id}
+                                onClick={() => setLightboxIdx(i)}
+                                data-testid={`portfolio-item-${p.id}`}
+                                className={`${sharedClass} w-full`}
+                            >
+                                {inner}
+                            </button>
+                        );
+                    })}
                 </div>
 
                 {showCta && (

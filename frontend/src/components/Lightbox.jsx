@@ -1,5 +1,6 @@
 import React, { useEffect } from "react";
-import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { X, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 
 export default function Lightbox({ items, index, onClose, onIndexChange }) {
     const open = index !== null && index !== undefined;
@@ -79,6 +80,17 @@ export default function Lightbox({ items, index, onClose, onIndexChange }) {
                                 ))}
                             </div>
                         </div>
+                    )}
+                    {current.slug && (
+                        <Link
+                            to={`/projects/${current.slug}`}
+                            onClick={onClose}
+                            data-testid="lightbox-case-link"
+                            className="mt-6 inline-flex items-center gap-2 bg-white text-brand-deep px-6 py-3 font-bold uppercase tracking-wider text-xs hover:bg-brand-silver transition"
+                        >
+                            Подробнее о проекте
+                            <ArrowRight size={14} />
+                        </Link>
                     )}
                 </div>
             </div>

@@ -13,6 +13,7 @@ import AboutPage from "@/pages/About";
 import ContactsPage from "@/pages/Contacts";
 import AdminLogin from "@/pages/AdminLogin";
 import AdminDashboard from "@/pages/AdminDashboard";
+import ProjectCase from "@/pages/ProjectCase";
 
 function ScrollToTop() {
     const { pathname } = useLocation();
@@ -45,6 +46,7 @@ function App() {
                             <Route path="/" element={<Home />} />
                             <Route path="/services" element={<ServicesPage />} />
                             <Route path="/projects" element={<ProjectsPage />} />
+                            <Route path="/projects/:slug" element={<ProjectCase />} />
                             <Route path="/about" element={<AboutPage />} />
                             <Route path="/contacts" element={<ContactsPage />} />
                         </Route>
