@@ -3,7 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { COMPANY } from "../data/site";
 
 const SITE_URL = (process.env.REACT_APP_SITE_URL || "https://krasnodarstal-proekt.ru").replace(/\/$/, "");
-const DEFAULT_OG = `${SITE_URL}/og-cover.jpg`;
+const DEFAULT_OG = "https://images.pexels.com/photos/30790481/pexels-photo-30790481.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=630&w=1200";
 
 export default function SEO({
     title,
@@ -114,7 +114,7 @@ export function buildLocalBusinessLd() {
             },
         ],
         priceRange: "$$$",
-        image: `${SITE_URL}/og-cover.jpg`,
+        image: "https://images.pexels.com/photos/30790481/pexels-photo-30790481.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=630&w=1200",
     }));
 }
 
