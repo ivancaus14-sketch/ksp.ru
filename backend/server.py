@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 import os
+import asyncio
 import logging
 from pathlib import Path
 from pydantic import BaseModel, EmailStr, Field, ConfigDict
@@ -12,6 +13,7 @@ import uuid
 from datetime import datetime, timezone
 
 from leadmagnet_pdf import build_pdf, PDF_PATH
+from email_notifier import send_new_lead_notification
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -90,6 +92,8 @@ async def create_lead(payload: LeadCreate):
     doc = lead.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
     await db.leads.insert_one(doc)
+    # Fire-and-forget email notification (errors are logged inside the helper)
+    asyncio.create_task(send_new_lead_notification(doc))
     return lead
 
 
@@ -150,6 +154,7 @@ async def leadmagnet_subscribe(payload: LeadMagnetSubscribe):
     doc = lead.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
     await db.leads.insert_one(doc)
+    asyncio.create_task(send_new_lead_notification(doc))
     return {"ok": True, "download_url": "/api/leadmagnet/download"}
 
 
