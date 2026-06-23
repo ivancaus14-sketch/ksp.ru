@@ -81,6 +81,12 @@ export default function Portfolio({ limit, showHeader = true, showCategories = t
                                 </div>
                                 <div className="mt-3 flex items-center gap-3 text-xs font-mono uppercase tracking-wider text-slate-500">
                                     <span>{p.year}</span>
+                                    {p.area && (
+                                        <>
+                                            <span className="w-1 h-1 bg-slate-300" />
+                                            <span>{p.area}</span>
+                                        </>
+                                    )}
                                     <span className="w-1 h-1 bg-slate-300" />
                                     <span className="truncate">{p.location}</span>
                                 </div>

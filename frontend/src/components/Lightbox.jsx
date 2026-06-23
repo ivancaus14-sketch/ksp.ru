@@ -57,7 +57,7 @@ export default function Lightbox({ items, index, onClose, onIndexChange }) {
                 <img src={current.image} alt={current.title} className="w-full max-h-[70vh] object-contain" />
                 <div className="mt-6 max-w-3xl">
                     <div className="font-mono text-[11px] uppercase tracking-[0.3em] text-brand-silver mb-3">
-                        {current.categoryLabel} · {current.year} · {current.location}
+                        {current.categoryLabel} · {current.year}{current.area ? ` · ${current.area}` : ""} · {current.location}
                     </div>
                     <h3 className="font-heading font-extrabold uppercase text-white text-2xl md:text-3xl tracking-tight">
                         {current.title}
