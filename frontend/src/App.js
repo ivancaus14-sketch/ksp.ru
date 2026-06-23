@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import "@/App.css";
 import { BrowserRouter, Routes, Route, useLocation, Outlet } from "react-router-dom";
+import { HelmetProvider } from "react-helmet-async";
 import { Toaster } from "sonner";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -35,21 +36,23 @@ function PublicLayout() {
 function App() {
     return (
         <div className="App">
-            <BrowserRouter>
-                <ScrollToTop />
-                <Toaster position="top-right" theme="light" richColors closeButton />
-                <Routes>
-                    <Route element={<PublicLayout />}>
-                        <Route path="/" element={<Home />} />
-                        <Route path="/services" element={<ServicesPage />} />
-                        <Route path="/projects" element={<ProjectsPage />} />
-                        <Route path="/about" element={<AboutPage />} />
-                        <Route path="/contacts" element={<ContactsPage />} />
-                    </Route>
-                    <Route path="/admin/login" element={<AdminLogin />} />
-                    <Route path="/admin" element={<AdminDashboard />} />
-                </Routes>
-            </BrowserRouter>
+            <HelmetProvider>
+                <BrowserRouter>
+                    <ScrollToTop />
+                    <Toaster position="top-right" theme="light" richColors closeButton />
+                    <Routes>
+                        <Route element={<PublicLayout />}>
+                            <Route path="/" element={<Home />} />
+                            <Route path="/services" element={<ServicesPage />} />
+                            <Route path="/projects" element={<ProjectsPage />} />
+                            <Route path="/about" element={<AboutPage />} />
+                            <Route path="/contacts" element={<ContactsPage />} />
+                        </Route>
+                        <Route path="/admin/login" element={<AdminLogin />} />
+                        <Route path="/admin" element={<AdminDashboard />} />
+                    </Routes>
+                </BrowserRouter>
+            </HelmetProvider>
         </div>
     );
 }

@@ -1,10 +1,20 @@
 import React from "react";
+import SEO, { buildBreadcrumbLd } from "../components/SEO";
 import PageHeader from "../components/PageHeader";
 import Portfolio from "../components/sections/Portfolio";
 
 export default function ProjectsPage() {
     return (
         <main data-testid="projects-page">
+            <SEO
+                title="Реализованные проекты металлоконструкций"
+                description="Портфолио объектов: промышленные комплексы, агрокомплексы, логистические центры, ангары. 540+ построенных объектов в Краснодарском крае и по России."
+                path="/projects"
+                jsonLd={buildBreadcrumbLd([
+                    { name: "Главная", path: "/" },
+                    { name: "Проекты", path: "/projects" },
+                ])}
+            />
             <PageHeader
                 overline="Проекты"
                 title="Реализованные объекты"

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { Input } from "../components/ui/input";
 import { Button } from "../components/ui/button";
 import { Lock } from "lucide-react";
@@ -29,6 +30,10 @@ export default function AdminLogin() {
 
     return (
         <main data-testid="admin-login-page" className="min-h-screen bg-brand-dark text-white flex items-center justify-center px-6 relative overflow-hidden">
+            <Helmet>
+                <title>Admin · КраснодарСталь Проект</title>
+                <meta name="robots" content="noindex, nofollow" />
+            </Helmet>
             <div className="absolute inset-0 grain opacity-50 pointer-events-none" />
             <div className="w-full max-w-md relative">
                 <div className="text-center mb-10">

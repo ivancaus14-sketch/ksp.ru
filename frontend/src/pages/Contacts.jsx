@@ -1,10 +1,27 @@
 import React from "react";
+import SEO, { buildBreadcrumbLd, buildLocalBusinessLd } from "../components/SEO";
 import PageHeader from "../components/PageHeader";
 import ContactSection from "../components/sections/ContactSection";
 
 export default function ContactsPage() {
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+            buildBreadcrumbLd([
+                { name: "Главная", path: "/" },
+                { name: "Контакты", path: "/contacts" },
+            ]),
+            ...buildLocalBusinessLd(),
+        ],
+    };
     return (
         <main data-testid="contacts-page">
+            <SEO
+                title="Контакты"
+                description="Свяжитесь с инженером КраснодарСталь Проект. Телефон +7 (988) 336-75-67, WhatsApp, email. Офисы в Краснодаре (ст. Новотиторовская) и Анапе."
+                path="/contacts"
+                jsonLd={jsonLd}
+            />
             <PageHeader
                 overline="Контакты"
                 title="Поговорим о вашем проекте"

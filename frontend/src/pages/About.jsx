@@ -1,4 +1,5 @@
 import React from "react";
+import SEO, { buildBreadcrumbLd } from "../components/SEO";
 import PageHeader from "../components/PageHeader";
 import { COMPANY, ADVANTAGES } from "../data/site";
 import { Award, Factory, Users, Map } from "lucide-react";
@@ -13,6 +14,15 @@ export default function AboutPage() {
 
     return (
         <main data-testid="about-page">
+            <SEO
+                title="О компании"
+                description="КраснодарСталь Проект — производственная компания полного цикла, основанная в 2010 году. Собственный цех 4 800 м², 540+ объектов, 280+ клиентов."
+                path="/about"
+                jsonLd={buildBreadcrumbLd([
+                    { name: "Главная", path: "/" },
+                    { name: "О компании", path: "/about" },
+                ])}
+            />
             <PageHeader
                 overline="О компании"
                 title="Сталь, которой доверяют"

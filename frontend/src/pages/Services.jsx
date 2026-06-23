@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import SEO, { buildBreadcrumbLd, buildServiceLd } from "../components/SEO";
 import PageHeader from "../components/PageHeader";
 import { SERVICES } from "../data/site";
 import { Check, ArrowRight } from "lucide-react";
@@ -6,9 +7,25 @@ import QuoteDialog from "../components/QuoteDialog";
 
 export default function ServicesPage() {
     const [quoteOpen, setQuoteOpen] = useState(false);
+    const jsonLd = {
+        "@context": "https://schema.org",
+        "@graph": [
+            buildBreadcrumbLd([
+                { name: "Главная", path: "/" },
+                { name: "Услуги", path: "/services" },
+            ]),
+            ...SERVICES.map((s) => buildServiceLd(s)),
+        ],
+    };
 
     return (
         <main data-testid="services-page">
+            <SEO
+                title="Услуги: производство, проектирование и монтаж металлоконструкций"
+                description="Услуги полного цикла: изготовление металлоконструкций, разработка КМ и КМД, монтаж и продажа металлопроката. Собственное производство в Краснодаре."
+                path="/services"
+                jsonLd={jsonLd}
+            />
             <PageHeader
                 overline="Услуги"
                 title="Полный цикл работ с металлом"

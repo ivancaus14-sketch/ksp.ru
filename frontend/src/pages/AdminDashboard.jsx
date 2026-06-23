@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { api, getAdminToken, setAdminToken } from "../lib/api";
 import { toast } from "sonner";
 import { LogOut, RefreshCw, Trash2, Phone, Mail, Calendar, ArrowLeft } from "lucide-react";
@@ -89,6 +90,10 @@ export default function AdminDashboard() {
 
     return (
         <main data-testid="admin-dashboard" className="min-h-screen bg-slate-100">
+            <Helmet>
+                <title>Заявки · Admin · КраснодарСталь Проект</title>
+                <meta name="robots" content="noindex, nofollow" />
+            </Helmet>
             {/* Top bar */}
             <header className="bg-brand-deep text-white sticky top-0 z-30">
                 <div className="container mx-auto px-6 md:px-10 max-w-7xl py-5 flex items-center justify-between">
