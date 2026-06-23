@@ -63,7 +63,23 @@ export default function Lightbox({ items, index, onClose, onIndexChange }) {
                         {current.title}
                     </h3>
                     <p className="mt-3 text-slate-300">{current.description}</p>
-                    <div className="mt-3 text-sm font-mono text-brand-silver">Площадь: {current.area}</div>
+                    {current.involvement && current.involvement.length > 0 && (
+                        <div className="mt-5">
+                            <div className="font-mono text-[10px] uppercase tracking-[0.25em] text-brand-silver mb-2">
+                                Наше участие
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                                {current.involvement.map((it) => (
+                                    <span
+                                        key={it}
+                                        className="text-xs font-medium px-3 py-1.5 bg-white/10 text-white border border-white/20"
+                                    >
+                                        {it}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>

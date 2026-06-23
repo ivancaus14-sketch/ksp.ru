@@ -24,7 +24,7 @@ export default function Home() {
             <Hero />
             <Services />
             <Advantages />
-            <Portfolio limit={6} />
+            <Portfolio limit={5} />
             <Calculator />
             <LeadMagnet />
             <ContactSection />

@@ -29,7 +29,7 @@ export default function Portfolio({ limit, showHeader = true, showCategories = t
                         </div>
                         <div className="md:col-span-5 md:col-start-8 flex md:items-end">
                             <p className="text-slate-600 text-lg leading-relaxed">
-                                Объекты от агрокомплексов до промышленных производств в Краснодарском крае, Крыму и по России. Здесь — избранные из них.
+                                Объекты от жилых комплексов до отельных и общественных зданий. Наше участие — проектирование, расчёт металлоконструкций, строительство и ввод в эксплуатацию.
                             </p>
                         </div>
                     </div>
@@ -79,11 +79,28 @@ export default function Portfolio({ limit, showHeader = true, showCategories = t
                                     </h3>
                                     <ArrowRight size={18} className="text-brand-steel group-hover:translate-x-1 transition-transform shrink-0" />
                                 </div>
-                                <div className="mt-4 flex items-center gap-4 text-xs font-mono uppercase tracking-wider text-slate-500">
-                                    <span>{p.area}</span>
-                                    <span className="w-1 h-1 bg-slate-300" />
+                                <div className="mt-3 flex items-center gap-3 text-xs font-mono uppercase tracking-wider text-slate-500">
                                     <span>{p.year}</span>
+                                    <span className="w-1 h-1 bg-slate-300" />
+                                    <span className="truncate">{p.location}</span>
                                 </div>
+                                {p.involvement && p.involvement.length > 0 && (
+                                    <div className="mt-4 pt-4 border-t border-slate-100">
+                                        <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-steel mb-2">
+                                            Наше участие
+                                        </div>
+                                        <div className="flex flex-wrap gap-1.5">
+                                            {p.involvement.map((it) => (
+                                                <span
+                                                    key={it}
+                                                    className="text-[11px] font-medium px-2.5 py-1 bg-slate-100 text-brand-deep"
+                                                >
+                                                    {it}
+                                                </span>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
                             </div>
                         </button>
                     ))}

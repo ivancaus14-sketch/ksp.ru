@@ -18,8 +18,8 @@ export default function ProjectsPage() {
             <PageHeader
                 overline="Проекты"
                 title="Реализованные объекты"
-                subtitle="Объекты в Краснодарском крае, Крыму и по всей России: от агрокомплексов до многотысячных промышленных производств."
-                image="https://images.unsplash.com/photo-1601074231509-dce351c05199?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njl8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBpbmR1c3RyaWFsJTIwYnVpbGRpbmclMjBjb25zdHJ1Y3Rpb258ZW58MHx8fHwxNzgyMTM0Mjc0fDA&ixlib=rb-4.1.0&q=85"
+                subtitle="Жилые комплексы, отельные и общественные здания. Наше участие в проектах: проектирование, расчёт металлоконструкций, строительство, ввод в эксплуатацию."
+                image="https://customer-assets.emergentagent.com/job_industrial-metal-krd/artifacts/jhdfa9jy_%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B5.jpeg"
             />
             <Portfolio showHeader={false} showCta={false} />
         </main>
