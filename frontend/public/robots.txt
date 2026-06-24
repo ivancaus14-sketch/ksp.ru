@@ -5,4 +5,4 @@ Disallow: /admin/
 Disallow: /admin/login
 Disallow: /api/
 
-Sitemap: https://krasnodarstal.ru/sitemap.xml
+Sitemap: https://ksp.ru/sitemap.xml
